@@ -8,9 +8,9 @@ From the repository root: `docker compose up --build`. The API is available at `
 
 ## Run locally
 
-Start MySQL 8 and create database `erp`, then from `backend/` run `mvn spring-boot:run -Dspring-boot.run.profiles=dev`. Override `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, and `JWT_SECRET` for your environment. Use a random JWT secret of at least 32 bytes outside development.
+Start MySQL 8 and create an empty database `erp_backend_dev`, then from `backend/` run `mvn spring-boot:run -Dspring-boot.run.profiles=dev`. Override `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, and `JWT_SECRET` for your environment. This backend requires its own schema; it is incompatible with the separate DBA design under `database/flyway`. Use a random JWT secret of at least 32 bytes outside development.
 
-Demo logins (password for each: `password`): `admin`, `alice`, `bob`.
+The demo administrator is `admin`, with password `password` after Flyway migration V4. The other seeded users have an unverified password hash and require a separate password reset before use.
 
 ## API
 

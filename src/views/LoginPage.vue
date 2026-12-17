@@ -8,7 +8,7 @@ async function submit() {
   if (!form.username || !form.password) return ElMessage.warning('请输入账号和密码')
   loading.value = true
   try { await auth.login(form); ElMessage.success('登录成功'); router.replace(String(route.query.redirect || '/overview')) }
-  catch (error) { ElMessage.error(error.response?.data?.message || error.message || '登录失败') }
+  catch (error) { if (!error.messageShown) ElMessage.error(error.response?.data?.message || error.message || '登录失败') }
   finally { loading.value = false }
 }
 </script>

@@ -12,5 +12,5 @@ public class AuditLog {
     public Long entityId;
     public String details;
     public String traceId;
-    @TableField(fill=FieldFill.INSERT) public LocalDateTime createdAt;
+    public LocalDateTime createdAt;
 }

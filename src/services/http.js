@@ -16,13 +16,15 @@ http.interceptors.response.use(response => {
   return body
 }, error => {
   const status = error.response?.status
-  const message = error.response?.data?.message || error.message || '网络请求失败'
+  const message = error.response?.data?.message || (status === 500 && !error.response?.data ? '无法连接后端服务，请检查后端是否启动' : error.message || '网络请求失败')
   if (status === 401) {
     localStorage.removeItem('erp_token'); localStorage.removeItem('erp_user')
     if (location.pathname !== '/login') location.assign(`/login?redirect=${encodeURIComponent(location.pathname + location.search)}`)
+    else ElMessage.error(message)
   } else if (status === 403 || status === 409) ElMessage.error(message)
   else if (!status) ElMessage.error(message)
   else ElMessage.error(message)
+  error.messageShown = true
   return Promise.reject(error)
 })
 export default http
