@@ -15,6 +15,9 @@ import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.context.annotation.Import;
+import org.springframework.boot.SpringBootConfiguration;
+import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
+import org.springframework.test.context.ContextConfiguration;
 import org.springframework.http.HttpStatus;
 import org.springframework.test.web.servlet.MockMvc;
 import java.math.BigDecimal;
@@ -25,8 +28,11 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @WebMvcTest(controllers={ContractController.class,InvoiceController.class})
 @AutoConfigureMockMvc(addFilters=false)
-@Import(ApiExceptionHandler.class)
+@ContextConfiguration(classes=ContractRulesMockMvcTest.TestApplication.class)
 class ContractRulesMockMvcTest {
+    @SpringBootConfiguration @EnableAutoConfiguration
+    @Import({ContractController.class, InvoiceController.class, ApiExceptionHandler.class})
+    static class TestApplication { }
     @Autowired MockMvc mvc;
     @Autowired ObjectMapper json;
     @MockBean ContractService contracts;

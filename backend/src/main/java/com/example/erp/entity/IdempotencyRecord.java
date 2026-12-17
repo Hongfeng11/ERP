@@ -9,5 +9,5 @@ public class IdempotencyRecord {
     public Long actorId;
     public String operation;
     public Long entityId;
-    @TableField(fill=FieldFill.INSERT) public LocalDateTime createdAt;
+    public LocalDateTime createdAt;
 }

@@ -6,6 +6,7 @@ import com.example.erp.domain.ContractStatus;
 import com.example.erp.dto.InvoiceRequest;
 import com.example.erp.entity.Employee;
 import com.example.erp.entity.ErpContract;
+import com.example.erp.entity.InvoiceRecord;
 import com.example.erp.mapper.*;
 import com.example.erp.service.*;
 import org.junit.jupiter.api.BeforeEach;
@@ -38,13 +39,13 @@ class BusinessRulesTest {
         ErpContract contract=new ErpContract();contract.id=12L;contract.createdBy=admin.id;contract.status=ContractStatus.PENDING_APPROVAL;
         when(keys.selectOne(any(QueryWrapper.class))).thenReturn(null);when(contracts.selectById(12L)).thenReturn(contract);
         BusinessException error=assertThrows(BusinessException.class,()->contractService.approve(12L,true,"key-admin-self"));
-        assertEquals(40302,error.getCode());verify(contracts,never()).updateById(any());
+        assertEquals(40302,error.getCode());verify(contracts,never()).transitionStatus(anyLong(),anyString(),anyString(),any());
     }
 
     @Test void invoiceOverContractTotalIsRejectedAtomically(){
         ErpContract contract=new ErpContract();contract.id=3L;contract.amount=new java.math.BigDecimal("100.00");contract.invoicedAmount=new java.math.BigDecimal("90.00");
         when(contracts.selectById(3L)).thenReturn(contract);when(contracts.addInvoiceIfWithinLimit(eq(3L),any())).thenReturn(0);
         BusinessException error=assertThrows(BusinessException.class,()->inventoryService.invoice(3L,new InvoiceRequest(new java.math.BigDecimal("20.00"))));
-        assertEquals(40902,error.getCode());verify(invoices,never()).insert(any());verify(audit,never()).record(any(),anyString(),anyString(),any(),anyString());
+        assertEquals(40902,error.getCode());verify(invoices,never()).insert(any(InvoiceRecord.class));verify(audit,never()).record(any(),anyString(),anyString(),any(),anyString());
     }
 }

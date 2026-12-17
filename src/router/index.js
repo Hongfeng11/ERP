@@ -8,8 +8,9 @@ import ModulePage from '@/views/ModulePage.vue'
 import ContractsPage from '@/views/ContractsPage.vue'
 import InventoryPage from '@/views/InventoryPage.vue'
 import ProjectsPage from '@/views/ProjectsPage.vue'
+import OpportunitiesPage from '@/views/OpportunitiesPage.vue'
 
-const dedicatedPages = { '/overview': OverviewPage, '/contracts': ContractsPage, '/inventory': InventoryPage, '/projects': ProjectsPage }
+const dedicatedPages = { '/overview': OverviewPage, '/contracts': ContractsPage, '/inventory': InventoryPage, '/projects': ProjectsPage, '/opportunities': OpportunitiesPage }
 
 const routes = [
   { path: '/login', name: 'login', component: LoginPage, meta: { public: true, title: '登录' } },

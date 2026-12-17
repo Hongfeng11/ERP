@@ -18,6 +18,6 @@ public class ErpContract {
     public Long createdBy;
     public Long approvedBy;
     public LocalDate signDate;
-    @TableField(fill=FieldFill.INSERT) public LocalDateTime createdAt;
-    @TableField(fill=FieldFill.INSERT_UPDATE) public LocalDateTime updatedAt;
+    public LocalDateTime createdAt;
+    public LocalDateTime updatedAt;
 }

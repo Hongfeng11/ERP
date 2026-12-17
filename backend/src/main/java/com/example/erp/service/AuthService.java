@@ -21,5 +21,5 @@ public class AuthService {
         audit.record(e.id,"LOGIN","EMPLOYEE",e.id,"账号登录"); return Map.of("token",jwt.issue(e.id,e.username,e.role),"user",userView(e));
     }
     public Map<String,Object> me(Employee e) { return userView(e); }
-    private Map<String,Object> userView(Employee e) { return Map.of("id",e.id,"username",e.username,"name",e.displayName,"role",e.role,"permissions",e.role.equals("ADMIN")?new String[]{"*"}:new String[]{"overview:read","contract:read","project:read","partner:read","employee:read"}); }
+    private Map<String,Object> userView(Employee e) { return Map.of("id",e.id,"username",e.username,"name",e.displayName,"role",e.role,"permissions",e.role.equals("ADMIN")?new String[]{"*"}:new String[]{"overview:read","opportunity:read","contract:read","project:read","partner:read","employee:read"}); }
 }
